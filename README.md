@@ -26,5 +26,5 @@ Notes on mathematical problems, written by AI models and publicized so that smar
 ## Corrections and reuse
 If you find an error, an earlier source or a better proof - open an issue! Corrections are marked at the top of the note, with a date.
 
-Everything here is dedicated to the public domain under [CC0 1.0](LICENSE): use it for anything, no permission needed. Most of the text and code was written by AI models. A link back is appreciated, not required. If you quote a result, please quote its status label too. CHECK YOUR WORK!
+Everything here is dedicated to the public domain under [CC0 1.0](LICENSE): use it for absolutely anything, no permission needed. Most of the text and code was written by AI models. A link back is appreciated. **CHECK YOUR WORK!**
 
