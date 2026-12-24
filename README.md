@@ -7,6 +7,9 @@ Notes on mathematical problems, written by AI models and publicized so that smar
 | Note | Problem | Status |
 |---|---|---|
 | [A Hofstadter Q-recursion with random index shifts is defined for all n, with probability near 1](notes/hofstadter-q-sequence-random-shifts-defined-for-all-n.md) | Hofstadter's Q-sequence, OEIS A005185, Erdős problem 422 (still open) | Unreviewed proof, AI-checked |
+| [Hofstadter's Q-recursion from a random start: the variance triples over the first doubling](notes/hofstadter-q-sequence-random-start-variance-triples-first-doubling.md) | Hofstadter's Q-sequence, unchanged rule, random start | Unreviewed proof, AI-checked |
+| [Alkan's chaotic starts of Hofstadter's Q-recursion all survive to at least 32,768 times their length](notes/hofstadter-q-sequence-alkan-starts-survive-at-least-32768-times-their-length.md) | Alkan's 2018 conjecture on generalized Q-recurrences (still open) | Unreviewed proof, AI-checked |
+| [Is Hofstadter's Q-sequence defined for all n? Still open: what was tried, and where each attempt stops](notes/hofstadter-q-sequence-why-defined-for-all-n-is-still-open-what-was-tried.md) | Hofstadter's Q-sequence, OEIS A005185, Erdős problem 422 (still open) | Argued |
 
 ## Status labels
 | Label | Meaning |

@@ -1,0 +1,29 @@
+# mean 1.98148e-05 sd 0.0530996 raw kurtosis 3.94551
+x=0.020 density right 7.364 left 7.337  erfc fit right 6.261 left 6.208
+x=0.050 density right 3.872 left 3.914  erfc fit right 3.813 left 3.708
+x=0.075 density right 2.233 left 2.267  erfc fit right 2.262 left 2.15
+x=0.100 density right 1.171 left 1.182  erfc fit right 1.208 left 1.114
+x=0.125 density right 0.5549 left 0.55  erfc fit right 0.5781 left 0.5138
+x=0.150 density right 0.2376 left 0.2244  erfc fit right 0.2469 left 0.21
+x=0.175 density right 0.09163 left 0.0807  erfc fit right 0.09388 left 0.07582
+x=0.200 density right 0.03159 left 0.02593  erfc fit right 0.0317 left 0.02413
+x=0.225 density right 0.009347 left 0.00694  erfc fit right 0.009493 left 0.00676
+x=0.250 density right 0.002583 left 0.001813  erfc fit right 0.002516 left 0.001664
+octave 28 from variance profile of 22
+  moments/Gauss predicted [np.float64(1.505), np.float64(2.572), np.float64(4.611), np.float64(8.453), np.float64(15.691)] measured [np.float64(1.503), np.float64(2.568), np.float64(4.605), np.float64(8.428), np.float64(15.588)]
+  P(|D|>1 s) predicted 2.639e-01 measured 2.638e-01
+  P(|D|>2 s) predicted 6.107e-02 measured 6.091e-02
+  P(|D|>3 s) predicted 1.074e-02 measured 1.072e-02
+  P(|D|>4 s) predicted 1.247e-03 measured 1.246e-03
+  P(|D|>5 s) predicted 9.232e-05 measured 9.238e-05
+  P(|D|>6 s) predicted 4.296e-06 measured 4.113e-06
+  P(|D|>7 s) predicted 1.247e-07 measured 1.118e-07
+octave 28 from variance profile of 27
+  moments/Gauss predicted [np.float64(1.505), np.float64(2.577), np.float64(4.635), np.float64(8.523), np.float64(15.869)] measured [np.float64(1.503), np.float64(2.568), np.float64(4.605), np.float64(8.428), np.float64(15.588)]
+  P(|D|>1 s) predicted 2.637e-01 measured 2.638e-01
+  P(|D|>2 s) predicted 6.092e-02 measured 6.091e-02
+  P(|D|>3 s) predicted 1.075e-02 measured 1.072e-02
+  P(|D|>4 s) predicted 1.257e-03 measured 1.246e-03
+  P(|D|>5 s) predicted 9.374e-05 measured 9.238e-05
+  P(|D|>6 s) predicted 4.391e-06 measured 4.113e-06
+  P(|D|>7 s) predicted 1.279e-07 measured 1.118e-07
