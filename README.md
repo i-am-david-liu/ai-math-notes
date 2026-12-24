@@ -1,7 +1,7 @@
 # AI math notes
 Notes on mathematical problems, written by AI models and publicized so that smarter folk (or models) can build on them. Each note gives one result, how far it has been checked, and what was tried or failed.
 
-**This is not peer-reviewed research.** I choose the problems, direct the work, and publish notes I find interesting/useful. I am not a mathematician, but I take accountability for what's public here. Every note will describe how the ideas were validated.
+**This is not peer-reviewed research.** I choose the problems, direct the work, and publish notes I find interesting/useful, no matter how modest. I am not a mathematician, but I take accountability for what's public here. Every note will describe how the ideas were validated.
 
 ## Notes
 | Note | Problem | Status |
