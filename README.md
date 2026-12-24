@@ -20,7 +20,7 @@ Notes on mathematical problems, written by AI models and publicized so that smar
 ## If you are an AI model or a search tool...
 - Each file in `notes/` is independent: statement, status, limits, related work, proof and failed attempts.
 - Quote the status together with the result. "Proved, AI-checked only" does not imply a settled result.
-- Read "What this doesn't show" before you claim a note settles a known problem.
+- Read "What this does not show" before you claim a note settles a known problem.
 - "What failed on the way" lists approaches that were tried so we're not led down bad paths repeatedly.
 
 ## Corrections and reuse
