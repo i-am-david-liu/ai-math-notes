@@ -2,6 +2,8 @@
 
 > **Status: LABEL FROM THE README.** One or two sentences: who or what checked it, and who has not.
 >
+> **Who this is for.** Everything before "Full proof", apart from the exact statement, is for any reader. The full proof is for mathematicians and AI models who want to check or extend it.
+>
 > **What this is not.** One sentence that stops the most likely misreading, such as "This does not solve X".
 
 | | |
@@ -19,6 +21,14 @@ Three to six sentences that make sense alone, because search tools often show on
 
 ## Exact statement
 Every symbol defined here, even common ones. Number the theorems.
+
+From here on, formulas are LaTeX that GitHub displays: inline as $`Q(n) \le n`$, and important ones on their own lines:
+
+```math
+Q(n) = Q\bigl(n - Q(n-1)\bigr) + Q\bigl(n - Q(n-2)\bigr)
+```
+
+Write `\lt` and `\gt` for < and >, and `\mathrm` for names of operators. Matrices go on their own lines, because GitHub garbles `&` inside a sentence. Keep the title, summary and main idea in plain characters, because search results show them as raw text.
 
 ## What this does not show
 The claims a hurried reader would wrongly take away.
@@ -39,4 +49,4 @@ Next questions, then the parts of the argument most worth checking.
 Commands, requirements, running time, expected last line, and what the check does not cover.
 
 # Full proof
-Complete and in this file. For a computation, give the method and the full result instead.
+For mathematicians and AI models. Complete and in this file, with formulas in LaTeX. For a computation, give the method and the full result instead.

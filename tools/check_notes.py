@@ -18,6 +18,11 @@ for p in notes:
     row = next((l for l in readme.splitlines() if f"(notes/{p.name})" in l), None)
     if row is None: bad.append(f"{p.name}: not linked from README.md")
     elif m and not row.lower().rstrip(" |").endswith(m[1].lower()): bad.append(f"{p.name}: README shows another status")
+    math = re.findall(r"\$`(.+?)`\$", t) + re.findall(r"^```math\n(.*?)\n```$", t, re.M | re.S)
+    for f in math:
+        if re.search(r"[<>]|\\operatorname", f): bad.append(f"{p.name}: GitHub may break this formula, use \\lt, \\gt and \\mathrm: {f[:60]}")
+    if re.search(r"\$`[^`\n]*&[^`\n]*`\$", t): bad.append(f"{p.name}: put matrices and other formulas with & in a math block")
+    if re.search(r"(?<!\$)\$(?![$`])[^$`\n]+\$", t.replace("`$", "")): bad.append(f"{p.name}: write inline formulas as $`...`$, not $...$")
     if len(p.stem.split("-")) < 4: bad.append(f"{p.name}: file name too short to be found by search")
 if (ROOT/".git").exists():
     names = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True, check=True).stdout.split("\n")
