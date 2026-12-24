@@ -1,6 +1,8 @@
 # A Hofstadter Q-recursion with random index shifts is defined for all n, with probability near 1
 
-> **Status: proved, AI-checked only.** An AI wrote this proof and a second AI session checked it step by step. No human expert has reviewed it. Treat it as a lead, not as an established theorem.
+> **Status: unreviewed proof, AI-checked.** An AI wrote this proof and other AI sessions checked it. No human expert has reviewed it. Treat it as a lead, not as an established theorem.
+>
+> **Corrected 2026-12-24.** The first public version called the proof of Theorem B complete, but section 6 only asserted several steps. They are now written out. No theorem changed.
 >
 > **Who this is for.** Everything before "Full proof", apart from the exact statement, is for any reader. The full proof is for mathematicians and AI models who want to check or extend it.
 >
@@ -12,12 +14,12 @@
 | Kind of result | Theorem about a randomised variant |
 | Written | 2026-12-24 |
 | Written by | Claude Opus 5.6. The idea of randomising the lookups came from Claude Fable 5.2 |
-| Checked by | A second Claude Opus 5.6 session, which rederived every step and ran its own tests. It found Theorem A correct up to small wording fixes, and Theorem B in need of one repair (section 6). Its fixes were then applied, but the final text was not checked in full again |
+| Checked by | Three AI sessions, all of them Claude models, so they may share blind spots. (1) Claude Opus 5.6, the same model as the writer: Theorem A correct, one repair to Theorem B. (2) Claude Fable 5.2: Theorem A and the corollary rederived and correct, section 6 only a sketch. The writer then wrote section 6 out in full. (3) Another Claude Fable 5.2 session, which had found all four real errors planted in a test copy: section 6 rederived, no error found, Theorem A about 90% and Theorem B about 85% likely correct in its own estimate. The one-line clarifications it asked for were added without a new check |
 | Human role | Chose the problem, directed the work, and takes accountability for publishing it. Is not a mathematician and has not verified the proof |
 | Code | [`code/hofstadter-q-random-shifts/`](../code/hofstadter-q-random-shifts/README.md) |
 
 ## Summary
-Hofstadter's Q-sequence follows Q(n) = Q(n − Q(n−1)) + Q(n − Q(n−2)). It is unknown whether it is defined for every n, because a lookup could one day fall outside the sequence. This note moves each lookup by a random whole number of size at most n^ε, with 1/2 < ε < 0.8858. For this randomised rule, every sufficiently long start whose values are close enough to n/2 continues for ever with probability near 1. The distance |2Q(n) − n| then grows no faster than about n^0.886, the exponent predicted for the original sequence by Cloitre's heuristic model. The random shifts supply the independence that nobody can prove for the original rule, so the method does not transfer to it.
+Hofstadter's Q-sequence follows Q(n) = Q(n − Q(n−1)) + Q(n − Q(n−2)). It is unknown whether it is defined for every n, because a lookup could one day fall outside the sequence. This note moves each lookup by a random whole number of size at most n^ε, with 1/2 < ε < 0.8858. For this randomised rule, every sufficiently long start whose values are close enough to n/2 continues for ever with probability near 1. The distance |2Q(n) − n| then grows no faster than about n^0.886, the exponent predicted for the original sequence by Cloitre's heuristic model. In the long run the shifts are small compared with the sequence's own swings, so they are not what makes it swing. But they supply the independence that nobody can prove for the original rule, so the method does not transfer to it.
 
 ## Exact statement
 **The rule.** Let $`Q(1), \dots, Q(L)`$ be given positive integers. For $`n \gt L`$,
@@ -49,6 +51,7 @@ So the variance grows per doubling by factors close to 3, 10/3, 17/5, …, withi
 
 ## What this does not show
 - Nothing about the original rule, where every shift is 0.
+- That small noise is harmless early on. The shifts are small compared with the swings only in the long run: in the simulation with ε = 0.75 they dominate the first doublings (section 8).
 - Nothing for shifts of size √n or less (ε ≤ ½). The method stops there, see section 7 of the proof.
 - L₀ is not computed and is astronomically large. The theorem certifies no concrete start, and simulations can illustrate it but not test it at that size.
 - Probability near 1, not certainty. The start must be long and close to n/2, unlike Hofstadter's start 1, 1.
@@ -57,9 +60,12 @@ So the variance grows per doubling by factors close to 3, 10/3, 17/5, …, withi
 ## Related work and other names
 Search terms: Hofstadter Q-sequence, meta-Fibonacci sequence, nested recurrence, self-referential recursion, well-definedness, "does Q(n) die", weak death, stochastic or noisy perturbation.
 
-- **Q plus (−1)^n.** Mantovanelli ([arXiv 2603.29622](https://arxiv.org/abs/2603.29622), computer-assisted) and Cloitre ([arXiv 2604.06237](https://arxiv.org/abs/2604.06237)) prove that this variant is defined for all n. It is deterministic and starts short, and it becomes orderly enough to describe by finitely many patterns. The rule here is random and stays irregular. Neither result implies the other.
+- **Q plus (−1)^n, existence.** Mantovanelli ([arXiv 2603.29622](https://arxiv.org/abs/2603.29622), computer-assisted) and Cloitre ([arXiv 2604.06237](https://arxiv.org/abs/2604.06237)) prove that this variant is defined for all n. It is deterministic and starts short, and it becomes orderly enough to describe by finitely many patterns. The rule here is random and stays irregular. Neither result implies the other.
+- **Q plus (−1)^n, finer structure.** More by Mantovanelli: how often each value occurs ([2603.16111](https://arxiv.org/abs/2603.16111), partly formalised in Lean), a zeta function ([2609.02412](https://arxiv.org/abs/2609.02412)), a family of longer starts ([2611.01453](https://arxiv.org/abs/2611.01453)), and general starts and one-place changes ([2612.25513](https://arxiv.org/abs/2612.25513)). All keep an alternating term.
+- **One lookup plus a given sequence.** Deane and Gentile study q(n) = q(n − q(n−1)) + f(n). They prove that q is defined for all n if f grows by 0 or 1 at each step ([2311.13854](https://arxiv.org/abs/2311.13854)), and study which other f work ([2509.17764](https://arxiv.org/abs/2509.17764)). The second lookup of Hofstadter's rule is replaced by an input chosen in advance.
+- **Other distances back.** Balamohan, Kuznetsov and Tanny solve V(n) = V(n − V(n−1)) + V(n − V(n−4)) completely ([Journal of Integer Sequences 10, 2007, article 07.7.1](https://cs.uwaterloo.ca/journals/JIS/VOL10/Tanny/tanny3.html)). It never decreases and rises by at most 1 at each step, so it has none of the irregularity of Q.
 - **The exponent.** Pinn ([chao-dyn/9803012](https://arxiv.org/abs/chao-dyn/9803012)) measured the spread of Q as about n^0.88. The value 0.8858 and the factor √(2+√2) per doubling are from a heuristic model in Cloitre's [October 2026 talk](https://sites.math.rutgers.edu/~zeilberg/expmath/cloitre2026.pdf).
-- **Randomised Hofstadter rules.** None was found in four web searches and the papers at hand (December 2026). This is not a claim of novelty.
+- **Randomised Hofstadter rules.** None was found in five web searches and the papers at hand (December 2026). This is not a claim of novelty.
 
 ## Main idea
 1. Write the rule for D. It becomes a stable linear filter fed by the two values read, so D(n) is a weighted sum of recent reads with quickly fading weights.
@@ -77,7 +83,7 @@ Search terms: Hofstadter Q-sequence, meta-Fibonacci sequence, nested recurrence,
 ## Open questions, and where to look for an error
 - Can ε be taken at or below ½? Down to a bounded shift?
 - Is there an argument that uses randomness in the start only?
-- **Check first:** the concentration of p-th moments and the stopping time (sections 2 and 4), intervals that contain L (section 2), the order in which constants are chosen, and the stopping argument for lower bounds in section 6, which was repaired after the check.
+- **Check first:** the concentration of p-th moments and the stopping time (sections 2 and 4), intervals that contain L (section 2), the order in which constants are chosen, and the stopping argument in section 6, which has been rewritten twice.
 
 If you find a mistake, please open an issue. The note will be corrected or marked as withdrawn, not deleted.
 
@@ -102,7 +108,7 @@ with $`X_n = D(p_n) + \xi_n`$ and $`Y_n = D(p_{n-1}+1) + \xi_{n-1}`$.
 
 **Draws.** Put $`Z_i = (X_i, Y_{i+1}) = (D(p_i)+\xi_i, D(p_i+1)+\xi_i)`$, and let $`\mathcal F_i`$ be generated by $`\xi_{L+1..i}`$. Let $`I_i = [a_i-R(i), a_i+R(i)]`$. If $`I_i \cup (I_i+1) \subset [1, i-1]`$, then given $`\mathcal F_{i-1}`$ the draw $`Z_i`$ is uniform over $`p \in I_i`$ of $`(D(p)+p-a_i, D(p+1)+p-a_i)`$. **This is the only use of the jitter.**
 
-**Pairs.** $`V_n = (D(n), D(n+1))`$. With $`h_{-1} = 0`$, $`h_0 = 1`$, $`h_k = -\tfrac12(h_{k-1}+h_{k-2})`$, $`|h_k| \le 1.07 \times 2^{-k/2}`$ and
+**Pairs.** $`V_n = (D(n), D(n+1))`$. With $`h_{-2} = h_{-1} = 0`$, $`h_0 = 1`$, $`h_k = -\tfrac12(h_{k-1}+h_{k-2})`$ for $`k \ge 1`$, $`|h_k| \le 1.07 \times 2^{-k/2}`$ and
 
 ```math
 T_j = \begin{pmatrix} h_j & h_{j-1} \\ h_{j+1} & h_j \end{pmatrix} \quad (j \ge -1),
@@ -133,7 +139,7 @@ Facts used (matrix inequalities are in the Loewner order):
 \text{(1.3)}\quad 2p\theta = 1+2\nu \gt 1, \quad\text{and}\quad p\theta = \tfrac12+\nu = \varepsilon - 3\nu \lt \varepsilon.
 ```
 
-This double inequality is the heart of the proof and the reason for $`\varepsilon \gt \tfrac12`$. Let $`c \gt 0`$ be small depending on $`\varepsilon, \kappa`$, in particular $`c \le (\beta^*-\varepsilon)/2`$. $`C`$ denotes constants depending on $`\varepsilon, \kappa, p`$. $`J = J(n) = \lceil 8\log_2 n\rceil`$.
+This double inequality is the heart of the proof and the reason for $`\varepsilon \gt \tfrac12`$. Let $`c \gt 0`$ be small depending on $`\varepsilon, \kappa`$, in particular $`c \le \min(0.05, \nu, (\beta^*-\varepsilon)/2)`$. $`C`$ denotes constants depending on $`\varepsilon, \kappa, p`$. $`J = J(n) = \lceil 8\log_2 n\rceil`$.
 
 ### 2. The bounds that propagate
 
@@ -150,13 +156,13 @@ The constants are chosen in the order $`A_0`$, $`\Gamma \ge A_0`$, $`A_p`$, $`\L
 - (E3) $`\mathrm{mean}_K N(V_n)^p \le A_p s(y)^p`$,
 - (E4) $`N(V_y) \le S(y)`$.
 
-It suffices to prove (E1)–(E3) for $`|K| \le 2R(y)+2`$: a longer interval splits into admissible ones of such lengths, the bounds are averages, and $`A`$ and $`s`$ are nondecreasing.
+It suffices to prove (E1)–(E3) for $`|K| \le 2R(y)+2`$: cut a longer interval from the right into pieces whose length is $`R`$ at their right end, and merge a leftover that is too short into its neighbour. The bounds are averages, and $`A`$ and $`s`$ are nondecreasing.
 
 Here $`s`$ is only an upper bound for the local spread, so the start need not be random. For $`x \le L`$ all four bounds hold trivially, by (N2).
 
-**Stopping.** Let $`\tau`$ be the first $`n`$ at which one of the bounds, for data in $`[1, n]`$, fails. Below, the draws after $`\tau`$ are replaced by 0, so all bounds may be used at every draw. $`\{\tau \ge i\}`$ is $`\mathcal F_{i-1}`$-measurable.
+**Stopping.** Let $`\tau`$ be the first $`n`$ at which one of the bounds, for data in $`[1, n]`$, fails. The bounds (E2)–(E4) at $`y`$ involve $`D(y+1)`$, so they count as data in $`[1, y+1]`$. Below, the draws after $`\tau`$ are replaced by 0, so all bounds may be used at every draw. $`\{\tau \ge i\}`$ is $`\mathcal F_{i-1}`$-measurable.
 
-**Reads.** By (E4), $`|D(n-1)| \le S(n)`$ for $`n \le \tau`$. So all reads of step $`n`$, and the intervals $`I_n`$ and $`I_n+1`$, lie in $`n/2 \times [1-\omega, 1+\omega]`$ with
+**Reads.** By (E4) for $`V_{n-2}`$, $`|D(n-1)| \le S(n)`$ for $`n \le \tau`$. So all reads of step $`n`$, and the intervals $`I_n`$ and $`I_n+1`$, lie in $`n/2 \times [1-\omega, 1+\omega]`$ with
 
 ```math
 \omega(n) = C(S(n)+R(n))/n \le C e^{K_0} L^{\theta-\kappa}(n/L)^{-(1-\beta^*-\theta)} + Cn^{\varepsilon-1} \le L^{-c}(n/L)^{-c}.
@@ -209,7 +215,7 @@ Write $`\mu_i = \mathbb E[Z_i \mid \mathcal F_{i-1}]`$, so $`|\mu_i| \le 2A(z)`$
 \text{(4.3)}\quad \mathbb E[N(M_n)^p \mid \mathcal F_{n-J}] \le [(1+C\delta)g_pA_p + C_\delta]\, s(z)^p.
 ```
 
-**Concentration.** Use the one value $`J = J(y)`$ for all of $`K`$. Split $`K`$ into $`J+2`$ residue classes. Inside a class, the $`M_n`$ use disjoint, ordered blocks of draws, so $`f(M_n)`$ minus its conditional mean is a martingale difference sequence. By (E4), $`N(M_n) \le C(S(z)+R) \le Cy^{\theta}s(z)`$. Freedman's inequality uses (range $`b`$) and (conditional variance $`\le b \times \mathbb E|f|`$).
+**Concentration.** Use the one value $`J = J(y)`$ for all of $`K`$. Split $`K`$ into $`J+2`$ residue classes. Inside a class, the $`M_n`$ use disjoint, ordered blocks of draws, so $`f(M_n)`$ minus its conditional mean is a martingale difference sequence. By (E4) at the positions read, every $`Z_i-\mu_i`$ is at most $`C(S(z)+R)`$, and $`\sum_j\|T_j\|_N`$ is finite, so $`N(M_n) \le C(S(z)+R) \le Cy^{\theta}s(z)`$. Freedman's inequality uses (range $`b`$) and (conditional variance $`\le b \times \mathbb E|f|`$).
 
 - For $`f`$ = the entries of $`M_nM_n^{\mathsf T}`$: $`b = Cy^{2\theta}s^2`$, and the error $`y^{-\nu}s^2`$ relative to $`R(y)`$ terms fails with probability $`\le \exp(-c y^{\varepsilon-2\nu-2\theta}/J^2)`$.
 - For $`f = N(M_n)^p`$: $`b = Cy^{p\theta}s^p`$, and a unit error $`s^p`$ fails with probability $`\le \exp(-c y^{\varepsilon-p\theta}/J^2) = \exp(-c y^{3\nu}/J^2)`$, by (1.3).
@@ -244,27 +250,51 @@ No count of big values is propagated. (E3) says that values above $`n^{\theta}s`
 
 **End of proof of Theorem A.** Before $`\tau`$ all bounds hold. The probability that a bound fails at some $`n \gt L`$ is at most $`CL^{-2\nu}\log^2L + \sum_{y \gt L}Cy^{\varepsilon+1}\exp(-y^{c}) \le L^{-c}`$. So $`\tau = \infty`$ with probability $`\ge 1-L^{-c}`$, and $`|D(n)| \le S(n) \le C \max(m,L^{\varepsilon})n^{\theta}(n/L)^{\beta^*}`$, with $`\theta \le \kappa/4`$. Since $`\max(m,L^{\varepsilon}) \le L^{1-\kappa}`$ and $`\beta^* \le 1-\kappa`$, this is $`\le Cn^{1-3\kappa/4} \le n^{1-\kappa/2}`$. ∎
 
-**Proof of the corollary.** Given $`\varepsilon`$ and $`\kappa' \lt \kappa`$, restart at $`N = 2^k`$. The whole past $`[1, N]`$ is then a fixed start with $`|D| \le CN^{1-\kappa/2}`$, where $`C`$ absorbs the first start, and $`\xi_N`$ is given. This satisfies the hypothesis for $`N^{\kappa'}`$ for every small $`\kappa' \le \kappa/3`$. Theorem A then gives $`|D(n)| \le C_N n^{\beta^*+\kappa'/4}`$ for all $`n \gt N`$, except with probability $`N^{-c(\kappa')}`$. These are summable over $`k`$, so almost surely the bound holds from some $`N`$ on. Let $`\kappa' \to 0`$. ∎
+**Proof of the corollary.** Given $`\varepsilon`$ and $`\kappa' \le \kappa/3`$, restart at $`N = 2^k`$. The whole past $`[1, N]`$ is then a fixed start with $`|D| \le CN^{1-\kappa/2}`$, where $`C`$ absorbs the first start, and $`\xi_N`$ is given. This satisfies the hypothesis of Theorem A with $`N`$ and $`\kappa'`$ in place of $`L`$ and $`\kappa`$, for $`N`$ large. Theorem A then gives $`|D(n)| \le C_N n^{\beta^*+\kappa'/4}`$ for all $`n \gt N`$, except with probability $`N^{-c(\kappa')}`$. These are summable over $`k`$, so almost surely the bound holds from some $`N`$ on. Let $`\kappa' \to 0`$. ∎
 
 ### 6. Theorem B
 
-Now $`M`$ is of order $`m`$, all start window means at positions $`\ge L/3`$ are $`\le mL^{-c}`$ (Hoeffding; nothing lower is read), and $`R(L)/m \le L^{-\kappa}`$. Repeat §3 with $`A(x) = CL^{-c}M(x/L)^{\beta^*-c}`$. All relative errors in §4 become $`\le e(x) := CL^{-c}(x/L)^{-c}`$, and they now hold in both directions, because (4.1) becomes an identity up to such errors.
+Now $`M`$ is of order $`m`$, and $`R(L)/m \le L^{-\kappa}`$. No step reads below $`L/3`$, and the start is unadjusted there, because $`m+2 \lt L/3`$. All intervals in this section lie at positions $`\ge L/3`$. The bounds (E2)–(E4) are kept from the proof of Theorem A. Write $`e(x) := CL^{-c}(x/L)^{-c}`$, where $`C`$ and $`c`$ may change from line to line.
 
-**Stopping, for lower bounds.** With draws set to 0 after $`\tau`$, the conditional covariance could fall below its target when $`\tau`$ lies inside the memory window. So for Theorem B let $`\tau`$ also include the first failure of the Claim below, and after $`\tau`$ replace each draw by an independent, bounded, mean-zero pair with covariance $`U_k`$, $`k`$ being the level read. All estimates then hold in both directions up to and beyond $`\tau`$, and as before $`\tau = \infty`$ with probability $`\ge 1-CL^{-c}`$. With this,
+**Means.** (E1) is kept with a smaller right side: $`A(x) = L^{-c}M`$ for $`x \le L`$ and $`A(x) = L^{-c}M(x/L)^{\beta^*-c}`$ for $`x \gt L`$.
 
-```math
-\begin{aligned} \text{(6.1)}\quad \mathbb E[M_nM_n^{\mathsf T} \mid \mathcal F_{n-J}] = {}&\mathbb E\Bigl[\sum_iT_{n-i} \times (\mathrm{mean}_{I_i}VV^{\mathsf T}) \times T_{n-i}^{\mathsf T} \Bigm| \mathcal F_{n-J}\Bigr] \\ &+ O(e(n)s(z)^2)\Sigma^*. \end{aligned}
-```
+- **Windows in the start.** The $`D(i)`$ are independent with mean 0. By Hoeffding's inequality, with probability $`\ge 1-e^{-c\log^2L}`$, every interval $`K' \subset [L/3, L]`$, admissible or not, has $`|\sum_{K'}D| \le m|K'|^{1/2}\log L`$. For admissible $`K'`$ the mean is therefore at most $`mL^{-\varepsilon/3} \le \tfrac14L^{-c}M`$.
+- **Windows** $`K \subset (L, \infty)`$. The argument of §3 applies as it stands, also when the windows read lie in the start. Its error terms are at most $`y^{-0.15}s(z) + C(S+R)/R(y) + 3/4 \le L^{-c}A(z)`$ for $`c`$ small, since $`m \ge L^{\varepsilon+\kappa}`$. If all reads are in the start, the window means read are at most $`\tfrac14A(z)`$, which leaves room for the errors. If some are not, then $`z \gt L`$ and $`A(y)/A(z) \gt 1.7`$ leaves room.
+- **Windows containing** $`L`$. The old part contributes at most $`m|K|^{1/2}\log L`$ to the sum, which is at most $`\tfrac14L^{-c}M|K|`$ because $`|K| \ge R(y)`$. The new part is treated as before, with errors relative to $`|K|`$.
 
-Let $`U_0 = (m^2/3) \times \mathrm{Id}`$ and $`U_{k+1} = \mathcal L(U_k)`$. On matrices with equal diagonal $`v`$ and off-diagonal $`w`$, $`\mathcal L`$ is $`(v, w) \to (3v-w, w-v)`$, so $`(U_{k+1})_{11}/(U_k)_{11} = 3-\rho_k`$, and $`U_k`$ is between constant multiples of $`\lambda^km^2\Sigma^*`$.
+**Levels.** Let $`w_0 = 0`$ and $`w_{k+1} = w_k + C \sup_{n\ge2^kL}\omega(n) + C2^{-ck}L^{-c}`$, so that $`\sup w_k \le CL^{-c}`$. Call $`x`$ $`k`$-regular if $`2^{k-1}L(1+w_k) \le x \le 2^kL(1-w_k)`$, and for $`k = 0`$ if $`L/3 \le x \lt L`$. If $`n`$ is $`(k+1)`$-regular, then all intervals read in steps $`n-J..n+1`$ consist of $`k`$-regular positions, and we say that these steps read level $`k`$. A step reads at most one level, because the gaps between the regular ranges are much longer than $`J`$. Also, a regular $`n \gt L`$ has $`n-L \ge L^{1-c}`$, so $`|B_n| \le C`$ there.
 
-**Regular positions.** Let $`w_0 = 0`$ and $`w_{k+1} = w_k + C \sup_{n\ge2^kL}\omega(n) + CL^{-c}`$. Here the last term is replaced by a geometric sequence with sum $`CL^{-c}`$, so $`\sup w_k \le CL^{-c}`$. Call $`x`$ $`k`$-regular if $`2^{k-1}L(1+w_k) \le x \le 2^kL(1-w_k)`$, and for $`k = 0`$ if $`L/3 \le x \lt L`$. If $`n`$ is $`(k+1)`$-regular, all intervals read in steps $`n-J..n+1`$ are $`k`$-regular.
+Let $`U_0 = (m^2/3) \times \mathrm{Id}`$ and $`U_{k+1} = \mathcal L(U_k)`$. On matrices with equal diagonal $`v`$ and off-diagonal $`w`$, $`\mathcal L`$ is $`(v, w) \to (3v-w, w-v)`$, so $`(U_{k+1})_{11}/(U_k)_{11} = 3-\rho_k`$, and $`U_k`$ is between constant multiples of $`\lambda^km^2\Sigma^*`$. At level $`k`$, $`s(z)^2`$ is also between constant multiples of $`\lambda^km^2`$, since $`z \ge 2^{k-1}L`$ for $`k \ge 1`$.
 
 **Claim.** For every admissible $`K`$ of $`k`$-regular positions, $`-\eta_k\lambda^km^2\Sigma^* \le \mathrm{mean}_K VV^{\mathsf T} - U_k \le \eta_k\lambda^km^2\Sigma^*`$, with $`\eta_k \le CL^{-c}`$.
 
-For $`k = 0`$ this is Hoeffding's inequality (the products $`D(p)D(p+1)`$ are 1-dependent). For the step, the conditional covariances of a $`(k+1)`$-regular window are $`\mathcal L`$ applied, term by term, to matrices within $`\pm\eta_k\lambda^km^2\Sigma^*`$ of $`U_k`$. By (N1) the result is within $`\pm\eta_k\lambda^{k+1}m^2\Sigma^*`$ of $`U_{k+1}`$, whichever windows the path visits. Concentration and the remaining errors add $`e(2^kL)`$. So $`\eta_{k+1} \le \eta_k + Ce(2^kL)`$, and the sum converges to $`CL^{-c}`$.
+**Stopping.** Let $`\tau`$ be the first $`n`$ at which one of (E1)–(E4) or the Claim, for data in $`[1, n]`$, fails. Setting the draws after $`\tau`$ to 0 would spoil lower bounds. Instead, for $`i \gt \tau`$ replace $`Z_i`$ by $`U_k^{1/2}\sigma_i`$ if step $`i`$ reads level $`k`$, and by 0 if it reads no level. Here $`\sigma_i \in \{-1, 1\}^2`$ are independent fair signs, independent of everything else, and $`\mathcal F_i`$ is enlarged by $`\sigma_j`$, $`j \le i`$. The replacement has conditional mean 0 and covariance exactly $`U_k`$, and its size is at most $`C\lambda^{k/2}m \le Cs(z)`$. So it satisfies every bound that §§3–5 use for a draw, if $`\Gamma`$, $`A_p`$ and $`\Lambda_0`$ are large. ($`\Gamma`$ large gives $`U_k \le s(z)^2\Sigma^*`$ with constant 1.) Let $`\hat V_n`$ be given by (1.2) with these draws. It equals $`V_n`$ as long as only draws $`i \le \tau`$ enter. Since $`\{\tau \ge i\} \in \mathcal F_{i-1}`$, the martingale arguments apply to $`\hat V`$ at every $`n`$, whatever $`\tau`$ is. We show that, outside an event of probability $`\le CL^{-c}`$, all the bounds hold for $`\hat V`$. If $`\tau`$ were finite, the bound that fails at $`\tau`$ would use only draws $`i \le \tau`$, where $`\hat V = V`$, a contradiction. So $`\tau = \infty`$ on that event. Below, hats are dropped.
 
-Cut the $`k`$-regular part of block $`k`$ into admissible intervals. The irregular part is a fraction $`\le CL^{-c}`$ of the block and has mean square $`\le C\lambda^km^2`$ by (E2). The block mean is $`\le CL^{-c}\lambda^{k/2}m`$ by (E1). Hence $`W_k = (U_k)_{11}(1+O(L^{-c}))`$ for all $`k`$. ∎
+**The conditional covariance.** Let $`n`$ be $`(k+1)`$-regular and $`i \le \tau`$ one of its draws. Write $`\mathbf 1 = (1,1)^{\mathsf T}`$ and $`Z_i = V_{p_i} + \xi_i\mathbf 1`$. Then
+
+```math
+\mathrm{Cov}(Z_i \mid \mathcal F_{i-1}) = \mathrm{mean}_{I_i}VV^{\mathsf T} + E_i, \quad |E_i| \le C\bigl(R\,s(z) + R^2 + A(z)^2\bigr) \le e(n)s(z)^2.
+```
+
+The three terms are the products of $`V_{p_i}`$ with $`\xi_i\mathbf 1`$ (Cauchy–Schwarz and (E2)), the variance of $`\xi_i`$, and $`\mu_i\mu_i^{\mathsf T}`$. The last inequality holds because $`R/s(z) \le CL^{-\kappa}(n/L)^{-(\beta^*-\varepsilon)}`$ and $`A(z)/s(z) \le e(n)`$. By orthogonality of the martingale differences,
+
+```math
+\text{(6.1)}\quad \mathbb E[M_nM_n^{\mathsf T} \mid \mathcal F_{n-J}] = \mathbb E\Bigl[\sum_{n-J \lt i \le n+1}T_{n-i}G_iT_{n-i}^{\mathsf T} \Bigm| \mathcal F_{n-J}\Bigr] + O(e(n)s(z)^2)\Sigma^*,
+```
+
+where $`G_i = \mathrm{mean}_{I_i}VV^{\mathsf T}`$ for $`i \le \tau`$ and $`G_i = U_k`$ for $`i \gt \tau`$. If the Claim holds at level $`k`$ up to $`\tau`$, then every $`G_i`$ is within $`\pm\eta_k\lambda^km^2\Sigma^*`$ of $`U_k`$. The terms of $`\mathcal L`$ missing from the sum have total size $`\le C2^{-J}s(z)^2 \le Cn^{-8}s(z)^2`$. By (N1), the right side of (6.1) is therefore within $`\pm(\eta_k\lambda^{k+1}m^2 + e(n)s(z)^2)\Sigma^*`$ of $`U_{k+1}`$, whichever windows the path visits.
+
+**From the conditional covariance to window means.** Let $`K = [x_0, y]`$ be an admissible interval of $`(k+1)`$-regular positions. Freedman's inequality in §4 bounds deviations in both directions. So $`\mathrm{mean}_K MM^{\mathsf T}`$ is within $`Cy^{-\nu}s(z)^2\Sigma^*`$ of the mean over $`K`$ of (6.1), except with probability $`\le \exp(-y^c)`$. For the rest, $`N(r_n) \le C(A(z) + 1 + n^{-3}S(z)) \le e(n)s(z)`$, because $`|B_n| \le C`$. For $`0 \lt \rho \lt 1`$,
+
+```math
+(1-\rho)aa^{\mathsf T} - (1/\rho-1)bb^{\mathsf T} \le (a+b)(a+b)^{\mathsf T} \le (1+\rho)aa^{\mathsf T} + (1+1/\rho)bb^{\mathsf T}.
+```
+
+The left inequality holds because the difference is $`qq^{\mathsf T}`$ with $`q = \rho^{1/2}a+\rho^{-1/2}b`$. With $`a = M_n`$, $`b = r_n`$ and $`\rho = e(n)`$, replacing $`M_n`$ by $`V_n`$ changes the mean by at most $`Ce(y)s(z)^2\Sigma^*`$ in either direction.
+
+**Proof of the Claim.** For $`k = 0`$ it is Hoeffding's inequality (the products $`D(p)D(p+1)`$ are 1-dependent, and $`\mathbb E D(p)^2 = m^2/3 + O(m)`$). The last two paragraphs give $`\eta_{k+1} \le \eta_k + Ce(2^kL)`$, and the sum over $`k`$ converges to $`CL^{-c}`$. The failure probabilities are summable as in §5. ∎(Claim)
+
+**Block variances.** For $`k = 0`$, Hoeffding's inequality on all of $`[1, L]`$ gives $`W_0 = (m^2/3)(1+O(L^{-c}))`$. The adjusted positions $`i \lt m+2`$ are a fraction $`\le 2L^{-\kappa}`$ and have $`|D| \le m`$. For $`k \ge 1`$, cut the $`k`$-regular part of block $`k`$ into admissible intervals. The irregular part is a fraction $`\le CL^{-c}`$ of the block and has mean square $`\le C\lambda^km^2`$ by (E2). The block mean is $`\le CL^{-c}\lambda^{k/2}m`$ by (E1). Hence $`W_k = (U_k)_{11}(1+O(L^{-c}))`$ for all $`k`$. ∎
 
 ### 7. Limits of the method
 

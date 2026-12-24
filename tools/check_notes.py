@@ -3,7 +3,7 @@ import pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SECTIONS = ["## Summary", "## Exact statement", "## What this does not show", "## Related work and other names", "## Main idea",
             "## What failed on the way", "## Open questions, and where to look for an error", "## How to check it", "# Full proof"]
-LABELS = ["Measured", "Argued", "Proved, AI-checked only", "Formally verified", "Withdrawn"]
+LABELS = ["Measured", "Argued", "Unreviewed proof, AI-checked", "Formally verified", "Withdrawn"]
 bad = []
 readme = (ROOT/"README.md").read_text()
 notes = sorted((ROOT/"notes").glob("*.md"))
