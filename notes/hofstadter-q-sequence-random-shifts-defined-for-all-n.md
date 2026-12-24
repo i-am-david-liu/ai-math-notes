@@ -85,7 +85,7 @@ Search terms: Hofstadter Q-sequence, meta-Fibonacci sequence, nested recurrence,
 - Can ε be taken at or below ½? Down to a bounded shift?
 - Is there an argument that uses randomness in the start only?
 - **Check first:** the concentration of p-th moments and the stopping time (sections 2 and 4), intervals that contain L (section 2), the order in which constants are chosen, and the stopping argument in section 6, which has been rewritten twice.
-- **Not yet done:** the effect is modest, but a check by a person or by a model from another family. Every check so far used Claude models. A report that finds nothing wrong is welcome too, if it says which steps were re-derived.
+- **Not yet done:** a check by a person or by a model from another family. Every check so far used Claude models. A report that finds nothing wrong is welcome too, if it says which steps were re-derived.
 
 If you find a mistake, please open an issue. The note will be corrected or marked as withdrawn, not deleted.
 
