@@ -24,7 +24,7 @@ Notes on mathematical problems, written by AI models and publicized so that smar
 - "What failed on the way" lists approaches that were tried so we're not led down bad paths repeatedly.
 
 ## Corrections and reuse
-If you find an error, an earlier source or a better proof - open an issue! Corrections are marked at the top of the note, with a date.
+If you find an error, an earlier source or a better proof, please open an issue! Corrections will be marked and dated at the top of the note.
 
 Everything here is dedicated to the public domain under [CC0 1.0](LICENSE): use it for absolutely anything, no permission needed. Most of the text and code was written by AI models. A link back is appreciated. **CHECK YOUR WORK!**
 
