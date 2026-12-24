@@ -43,7 +43,7 @@ Five steps or fewer, readable without the proof.
 Approaches that were tried, and the exact reason each one stopped.
 
 ## Open questions, and where to look for an error
-Next questions, then the parts of the argument most worth checking.
+Next questions, then the parts of the argument most worth checking ("Check first"), then the checks that have not been done ("Not yet done"), such as a person or another model family.
 
 ## How to check it
 Commands, requirements, running time, expected last line, and what the check does not cover.
